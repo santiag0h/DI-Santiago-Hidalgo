@@ -2,20 +2,20 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
-package dam.di.proyecto.di;
+package dam.di;
 
 /**
  *
  * @author DAM
  */
-public class VentanaPrincipal extends javax.swing.JFrame {
+public class PruebasLayout extends javax.swing.JFrame {
     
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaPrincipal.class.getName());
+    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(PruebasLayout.class.getName());
 
     /**
-     * Creates new form VentanaPrincipal
+     * Creates new form PruebasLayout
      */
-    public VentanaPrincipal() {
+    public PruebasLayout() {
         initComponents();
     }
 
@@ -28,58 +28,75 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jLabel1 = new javax.swing.JLabel();
-        jPanel2 = new javax.swing.JPanel();
-        jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
-        jLabel4 = new javax.swing.JLabel();
-        jPanel1 = new javax.swing.JPanel();
-        jLabel3 = new javax.swing.JLabel();
-        jTextField1 = new javax.swing.JTextField();
-        jTextField2 = new javax.swing.JTextField();
-        jLabel5 = new javax.swing.JLabel();
-        jTextField3 = new javax.swing.JTextField();
         jLabel2 = new javax.swing.JLabel();
-        lblNombre = new javax.swing.JLabel();
+        jButton1 = new javax.swing.JButton();
+        jLabel4 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+        jLabel5 = new javax.swing.JLabel();
+        jLabel1 = new javax.swing.JLabel();
+        jPanel1 = new javax.swing.JPanel();
+        jLabel6 = new javax.swing.JLabel();
+        jTextField1 = new javax.swing.JTextField();
+        jLabel7 = new javax.swing.JLabel();
+        jTextField2 = new javax.swing.JTextField();
+        jLabel8 = new javax.swing.JLabel();
+        jTextField3 = new javax.swing.JTextField();
+        jPanel2 = new javax.swing.JPanel();
+        jButton3 = new javax.swing.JButton();
+        jButton2 = new javax.swing.JButton();
 
-        jLabel1.setText("jLabel1");
+        jLabel2.setText("jLabel2");
 
         jButton1.setText("jButton1");
-        jPanel2.add(jButton1);
 
-        jButton2.setText("jButton2");
-        jPanel2.add(jButton2);
+        jLabel4.setText("jLabel4");
 
-        jLabel4.setText("Teléfono:");
+        jLabel3.setText("jLabel3");
+
+        jLabel5.setText("jLabel5");
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        jLabel1.setText("Datos de contacto");
+        getContentPane().add(jLabel1, java.awt.BorderLayout.PAGE_START);
 
         jPanel1.setLayout(new java.awt.GridLayout(3, 0));
 
-        jLabel3.setText("Nombre:");
-        jPanel1.add(jLabel3);
+        jLabel6.setText("Nombre :");
+        jPanel1.add(jLabel6);
 
         jTextField1.setText("jTextField1");
         jPanel1.add(jTextField1);
 
+        jLabel7.setText("Telefono:");
+        jPanel1.add(jLabel7);
+
         jTextField2.setText("jTextField2");
         jPanel1.add(jTextField2);
 
-        jLabel5.setText("Correo:");
-        jPanel1.add(jLabel5);
+        jLabel8.setText("Correo:");
+        jPanel1.add(jLabel8);
 
         jTextField3.setText("jTextField3");
         jPanel1.add(jTextField3);
 
-        jLabel2.setText("jLabel2");
+        getContentPane().add(jPanel1, java.awt.BorderLayout.CENTER);
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("Kebab Maracena");
+        jButton3.setText("jButton3");
+        jButton3.addActionListener(this::jButton3ActionPerformed);
+        jPanel2.add(jButton3);
 
-        lblNombre.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-        lblNombre.setText("jLabel6");
-        getContentPane().add(lblNombre, java.awt.BorderLayout.CENTER);
+        jButton2.setText("jButton2");
+        jPanel2.add(jButton2);
+
+        getContentPane().add(jPanel2, java.awt.BorderLayout.PAGE_END);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton3ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -103,22 +120,25 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new VentanaPrincipal().setVisible(true));
+        java.awt.EventQueue.invokeLater(() -> new PruebasLayout().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
+    private javax.swing.JButton jButton3;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel8;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JTextField jTextField1;
     private javax.swing.JTextField jTextField2;
     private javax.swing.JTextField jTextField3;
-    private javax.swing.JLabel lblNombre;
     // End of variables declaration//GEN-END:variables
 }
