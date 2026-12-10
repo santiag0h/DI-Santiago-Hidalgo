@@ -4,6 +4,8 @@
  */
 package dam.di;
 
+import javax.swing.JOptionPane;
+
 /**
  *
  * @author DAM
@@ -42,6 +44,20 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         jTextField3 = new javax.swing.JTextField();
         jLabel2 = new javax.swing.JLabel();
         lblNombre = new javax.swing.JLabel();
+        pnlcontenido = new javax.swing.JPanel();
+        pnlBotones = new javax.swing.JPanel();
+        btnCerrarSesion = new javax.swing.JButton();
+        btnSalir = new javax.swing.JButton();
+        mnbPrincipal = new javax.swing.JMenuBar();
+        mnuArchivo = new javax.swing.JMenu();
+        mniCerrarSesion = new javax.swing.JMenuItem();
+        jSeparator1 = new javax.swing.JPopupMenu.Separator();
+        mniSalir = new javax.swing.JMenuItem();
+        mnuPedidos = new javax.swing.JMenu();
+        mniNuevo = new javax.swing.JMenuItem();
+        mniListado = new javax.swing.JMenuItem();
+        mnuAyuda = new javax.swing.JMenu();
+        mniAcercaDe = new javax.swing.JMenuItem();
 
         jLabel1.setText("jLabel1");
 
@@ -72,15 +88,116 @@ public class VentanaPrincipal extends javax.swing.JFrame {
 
         jLabel2.setText("jLabel2");
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
         setTitle("Kebab Maracena");
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            public void windowClosing(java.awt.event.WindowEvent evt) {
+                formWindowClosing(evt);
+            }
+        });
 
         lblNombre.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        lblNombre.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblNombre.setText("Kebab Maracena");
-        getContentPane().add(lblNombre, java.awt.BorderLayout.CENTER);
+        getContentPane().add(lblNombre, java.awt.BorderLayout.NORTH);
+
+        pnlcontenido.setLayout(new java.awt.BorderLayout());
+        getContentPane().add(pnlcontenido, java.awt.BorderLayout.CENTER);
+
+        pnlBotones.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT));
+
+        btnCerrarSesion.setText("Cerrar sesión");
+        btnCerrarSesion.addActionListener(this::btnCerrarSesionActionPerformed);
+        pnlBotones.add(btnCerrarSesion);
+
+        btnSalir.setText("Salir");
+        btnSalir.addActionListener(this::btnSalirActionPerformed);
+        pnlBotones.add(btnSalir);
+
+        getContentPane().add(pnlBotones, java.awt.BorderLayout.SOUTH);
+
+        mnuArchivo.setMnemonic('A');
+        mnuArchivo.setText("Archivo");
+
+        mniCerrarSesion.setText("Cerrar sesión");
+        mniCerrarSesion.addActionListener(this::mniCerrarSesionActionPerformed);
+        mnuArchivo.add(mniCerrarSesion);
+        mnuArchivo.add(jSeparator1);
+
+        mniSalir.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_Q, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        mniSalir.setText("Salir");
+        mniSalir.addActionListener(this::mniSalirActionPerformed);
+        mnuArchivo.add(mniSalir);
+
+        mnbPrincipal.add(mnuArchivo);
+
+        mnuPedidos.setMnemonic('P');
+        mnuPedidos.setText("Pedidos");
+
+        mniNuevo.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_N, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        mniNuevo.setText("Nuevo...");
+        mniNuevo.addActionListener(this::mniNuevoActionPerformed);
+        mnuPedidos.add(mniNuevo);
+
+        mniListado.setAccelerator(javax.swing.KeyStroke.getKeyStroke(java.awt.event.KeyEvent.VK_L, java.awt.event.InputEvent.CTRL_DOWN_MASK));
+        mniListado.setText("Listado");
+        mniListado.addActionListener(this::mniListadoActionPerformed);
+        mnuPedidos.add(mniListado);
+
+        mnbPrincipal.add(mnuPedidos);
+
+        mnuAyuda.setMnemonic('Y');
+        mnuAyuda.setText("Ayuda");
+
+        mniAcercaDe.setText("Acerca de");
+        mniAcercaDe.addActionListener(this::mniAcercaDeActionPerformed);
+        mnuAyuda.add(mniAcercaDe);
+
+        mnbPrincipal.add(mnuAyuda);
+
+        setJMenuBar(mnbPrincipal);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+    private void confirmarSalida(){
+        int respuesta=JOptionPane.showConfirmDialog(this,"Seguro que quieres salir","Salir",JOptionPane.YES_NO_OPTION,JOptionPane.QUESTION_MESSAGE); 
+        if(respuesta==JOptionPane.YES_OPTION){
+            System.exit(0); 
+        }
+    }
+    private void btnCerrarSesionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCerrarSesionActionPerformed
+    new VentanaInicioSesion().setVisible(true); // abre la principal
+     dispose();        
+    }//GEN-LAST:event_btnCerrarSesionActionPerformed
+
+    private void btnSalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSalirActionPerformed
+    confirmarSalida();  
+    }//GEN-LAST:event_btnSalirActionPerformed
+
+    private void mniCerrarSesionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniCerrarSesionActionPerformed
+    new VentanaInicioSesion().setVisible(true); // abre la principal
+     dispose();          
+    }//GEN-LAST:event_mniCerrarSesionActionPerformed
+
+    private void mniNuevoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniNuevoActionPerformed
+        JOptionPane.showMessageDialog(this, "Disponible proximamente");        
+    }//GEN-LAST:event_mniNuevoActionPerformed
+
+    private void mniListadoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniListadoActionPerformed
+        JOptionPane.showMessageDialog(this, "Disponible proximamente");      
+    }//GEN-LAST:event_mniListadoActionPerformed
+
+    private void mniAcercaDeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniAcercaDeActionPerformed
+    JOptionPane.showMessageDialog(this,"Kebab Maracena \n Versión 0.2(Hito 2) \n\n Hecho por Santiago Anas Hidalgo Taoufiki \n 2.º DAM · Desarrollo de Interfaces","Acerca de Kebab Maracena",JOptionPane.INFORMATION_MESSAGE);       
+    }//GEN-LAST:event_mniAcercaDeActionPerformed
+
+    private void mniSalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniSalirActionPerformed
+        confirmarSalida();        
+    }//GEN-LAST:event_mniSalirActionPerformed
+
+    private void formWindowClosing(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowClosing
+        confirmarSalida();
+    }//GEN-LAST:event_formWindowClosing
 
     /**
      * @param args the command line arguments
@@ -108,6 +225,8 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnCerrarSesion;
+    private javax.swing.JButton btnSalir;
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
     private javax.swing.JLabel jLabel1;
@@ -117,9 +236,21 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel5;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
+    private javax.swing.JPopupMenu.Separator jSeparator1;
     private javax.swing.JTextField jTextField1;
     private javax.swing.JTextField jTextField2;
     private javax.swing.JTextField jTextField3;
     private javax.swing.JLabel lblNombre;
+    private javax.swing.JMenuBar mnbPrincipal;
+    private javax.swing.JMenuItem mniAcercaDe;
+    private javax.swing.JMenuItem mniCerrarSesion;
+    private javax.swing.JMenuItem mniListado;
+    private javax.swing.JMenuItem mniNuevo;
+    private javax.swing.JMenuItem mniSalir;
+    private javax.swing.JMenu mnuArchivo;
+    private javax.swing.JMenu mnuAyuda;
+    private javax.swing.JMenu mnuPedidos;
+    private javax.swing.JPanel pnlBotones;
+    private javax.swing.JPanel pnlcontenido;
     // End of variables declaration//GEN-END:variables
 }
