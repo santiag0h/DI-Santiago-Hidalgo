@@ -5,6 +5,7 @@
 package dam.di;
 
 import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
 
 /**
  *
@@ -19,9 +20,20 @@ public class VentanaPrincipal extends javax.swing.JFrame {
      */
     public VentanaPrincipal() {
         initComponents();
+        modelo = (DefaultTableModel) tblPedidos.getModel();
         setLocationRelativeTo(null);
     }
-
+   
+    private java.util.List<Pedido> pedidos = new java.util.ArrayList<>();
+    private DefaultTableModel modelo;
+     private void refrescarTabla() {
+        modelo.setRowCount(0);                       
+        for (Pedido p : pedidos) {                          
+            modelo.addRow(new Object[]{p.getNombre(), p.getCarne(), p.getSalsa(),
+                                       p.getCantidad(), p.getPrecio(), p.isHacerMenu()});
+        }
+    }
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -45,6 +57,11 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         jLabel2 = new javax.swing.JLabel();
         lblNombre = new javax.swing.JLabel();
         pnlcontenido = new javax.swing.JPanel();
+        scpPedidos = new javax.swing.JScrollPane();
+        tblPedidos = new javax.swing.JTable();
+        pnlHerramientas = new javax.swing.JPanel();
+        btnBorrar = new javax.swing.JButton();
+        btnEditar = new javax.swing.JButton();
         pnlBotones = new javax.swing.JPanel();
         btnCerrarSesion = new javax.swing.JButton();
         btnSalir = new javax.swing.JButton();
@@ -102,6 +119,46 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         getContentPane().add(lblNombre, java.awt.BorderLayout.NORTH);
 
         pnlcontenido.setLayout(new java.awt.BorderLayout());
+
+        tblPedidos.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+
+            },
+            new String [] {
+                "Nombre", "Carne", "Salsa", "Cantidad", "Precio (€)", "Menú"
+            }
+        ) {
+            Class[] types = new Class [] {
+                java.lang.String.class, java.lang.String.class, java.lang.String.class, java.lang.Integer.class, java.lang.Double.class, java.lang.Boolean.class
+            };
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false, false
+            };
+
+            public Class getColumnClass(int columnIndex) {
+                return types [columnIndex];
+            }
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        scpPedidos.setViewportView(tblPedidos);
+
+        pnlcontenido.add(scpPedidos, java.awt.BorderLayout.CENTER);
+
+        pnlHerramientas.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT));
+
+        btnBorrar.setText("Borrar");
+        btnBorrar.addActionListener(this::btnBorrarActionPerformed);
+        pnlHerramientas.add(btnBorrar);
+
+        btnEditar.setText("Editar");
+        btnEditar.addActionListener(this::btnEditarActionPerformed);
+        pnlHerramientas.add(btnEditar);
+
+        pnlcontenido.add(pnlHerramientas, java.awt.BorderLayout.NORTH);
+
         getContentPane().add(pnlcontenido, java.awt.BorderLayout.CENTER);
 
         pnlBotones.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT));
@@ -180,7 +237,13 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }//GEN-LAST:event_mniCerrarSesionActionPerformed
 
     private void mniNuevoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniNuevoActionPerformed
-        JOptionPane.showMessageDialog(this, "Disponible proximamente");        
+        FormularioPedido form = new FormularioPedido(this, true);   
+        form.setVisible(true);                                    
+        Pedido pedido = form.getPedido();                           
+        if (pedido != null) {                                            
+            pedidos.add(pedido);
+            refrescarTabla();
+}        
     }//GEN-LAST:event_mniNuevoActionPerformed
 
     private void mniListadoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_mniListadoActionPerformed
@@ -199,6 +262,46 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         confirmarSalida();
     }//GEN-LAST:event_formWindowClosing
 
+    private void btnBorrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBorrarActionPerformed
+        int posicion = pedidoSeleccionado();
+        if (posicion == -1) {
+            JOptionPane.showMessageDialog(this, "Selecciona en la tabla el libro que quieres borrar.",
+                    "Borrar libro", JOptionPane.INFORMATION_MESSAGE);
+            return;
+        }
+        Pedido pedido = pedidos.get(posicion);
+        int respuesta = JOptionPane.showConfirmDialog(this,
+                "¿Seguro que quieres borrar " + pedido.getNombre() + "?\nNo se puede deshacer.",
+                "Borrar libro", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+        if (respuesta == JOptionPane.YES_OPTION) {
+            pedidos.remove(posicion);
+            refrescarTabla();
+        }        // TODO add your handling code here:
+    }//GEN-LAST:event_btnBorrarActionPerformed
+
+    private void btnEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditarActionPerformed
+       int posicion = pedidoSeleccionado();
+        if (posicion == -1) {
+            JOptionPane.showMessageDialog(this, "Selecciona en la tabla el pedido que quieres editar.",
+                    "Editar pedido", JOptionPane.INFORMATION_MESSAGE);
+            return;
+        }
+        FormularioPedido form = new FormularioPedido(this, true);
+        form.cargar(pedidos.get(posicion));      
+        form.setVisible(true);
+        Pedido pedido = form.getPedido();
+        if (pedido != null) {                          
+            pedidos.set(posicion, pedido);              
+            refrescarTabla();
+}
+    }//GEN-LAST:event_btnEditarActionPerformed
+    private int pedidoSeleccionado() {
+        int fila = tblPedidos.getSelectedRow();        // -1 si no hay ninguna elegida
+        if (fila == -1) {
+            return -1;
+        }
+        return tblPedidos.convertRowIndexToModel(fila);
+    }
     /**
      * @param args the command line arguments
      */
@@ -225,7 +328,9 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnBorrar;
     private javax.swing.JButton btnCerrarSesion;
+    private javax.swing.JButton btnEditar;
     private javax.swing.JButton btnSalir;
     private javax.swing.JButton jButton1;
     private javax.swing.JButton jButton2;
@@ -251,6 +356,9 @@ public class VentanaPrincipal extends javax.swing.JFrame {
     private javax.swing.JMenu mnuAyuda;
     private javax.swing.JMenu mnuPedidos;
     private javax.swing.JPanel pnlBotones;
+    private javax.swing.JPanel pnlHerramientas;
     private javax.swing.JPanel pnlcontenido;
+    private javax.swing.JScrollPane scpPedidos;
+    private javax.swing.JTable tblPedidos;
     // End of variables declaration//GEN-END:variables
 }
